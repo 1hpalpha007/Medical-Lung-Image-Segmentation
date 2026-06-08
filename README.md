@@ -14,3 +14,34 @@ UNet++ based lung segmentation trained on Shenzhen Hospital Chest X-ray dataset.
 
 ## Results
 *In progress — target: ≥0.87 Dice score*
+
+
+UNet-based lung segmentation on Shenzhen Hospital Chest X-ray dataset.
+
+## Results
+| Model | Test Dice | Val Dice |
+|-------|-----------|----------|
+| UNet (baseline) | 0.9512 | 0.9625 |
+| UNet++ (in progress) | - | - |
+
+## Sample Predictions
+![Predictions](predictions.png)
+
+## Dataset
+- 566 matched image-mask pairs (Shenzhen Hospital Chest X-rays)
+- Train/Val/Test split: 396 / 85 / 85
+
+## Architecture
+- UNet built from scratch in PyTorch (31M parameters)
+- Custom Dice + BCE combined loss function
+- Augmentation: HorizontalFlip, ElasticTransform, CLAHE, RandomBrightnessContrast
+
+## Setup
+```bash
+pip install torch albumentations opencv-python scikit-learn
+```
+
+## Results
+- Test Dice: **0.9512**
+- Val Dice: **0.9625**
+- Trained for 25 epochs on T4 GPU
